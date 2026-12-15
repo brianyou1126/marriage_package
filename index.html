@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>결혼예배에 초대합니다</title>
+<meta name="description" content="하나님의 은혜 안에서 두 사람이 하나 되는 결혼예배에 초대합니다.">
+<!-- 카카오톡·문자 공유 미리보기 (og:image는 사진을 올린 뒤 주소를 바꿔 주세요) -->
+<meta property="og:title" content="결혼예배에 초대합니다">
+<meta property="og:description" content="2028년 4월, 두 사람이 하나님 앞에서 하나 됩니다.">
+<meta property="og:image" content="images/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#faf6ef; --paper:#fffdf9; --ink:#3b3530; --soft:#7a6f66;
+    --gold:#b08d57; --gold-l:#d9c39a; --line:#e8dfd1; --sage:#8a9a7b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#efe9df;color:var(--ink);font-family:'Gowun Batang','Noto Serif KR',serif;
+       line-height:1.85;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  .wrap{max-width:440px;margin:0 auto;background:var(--paper);min-height:100vh;
+        box-shadow:0 0 40px rgba(80,60,30,.08);overflow:hidden}
+  section{padding:64px 28px;text-align:center;position:relative}
+  section+section{border-top:1px solid var(--line)}
+  .en{font-family:'Cormorant Garamond',serif;letter-spacing:.32em;font-size:12px;color:var(--gold);text-transform:uppercase}
+  h2{font-size:20px;font-weight:700;margin:10px 0 28px;letter-spacing:.04em}
+  p{font-size:15px}
+  .muted{color:var(--soft);font-size:13px}
+  .cross{width:22px;height:30px;margin:0 auto 18px;position:relative}
+  .cross:before,.cross:after{content:"";position:absolute;background:var(--gold);border-radius:1px}
+  .cross:before{left:10px;top:0;width:2px;height:30px}
+  .cross:after{left:2px;top:8px;width:18px;height:2px}
+
+  /* 표지 */
+  .cover{padding:0;background:var(--ivory)}
+  .cover-photo{height:62vh;max-height:560px;min-height:380px;position:relative;
+    background:linear-gradient(160deg,#e9dfcf 0%,#d8cbb6 55%,#c9b79c 100%);
+    display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.9);font-size:13px;letter-spacing:.2em}
+  .cover-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cover-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 55%,var(--ivory) 100%)}
+  .cover-text{padding:8px 28px 56px;margin-top:-40px;position:relative;z-index:1}
+  .cover-text .names{font-size:26px;margin:14px 0 6px;letter-spacing:.08em}
+  .cover-text .names span{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold);margin:0 10px;font-size:22px}
+  .cover-text .when{font-size:14px;color:var(--soft);line-height:1.7}
+
+  /* 말씀 */
+  .verse{background:var(--ivory)}
+  .verse blockquote{font-size:16px;line-height:2.1;margin:6px 0 16px}
+  .verse cite{font-style:normal;font-size:13px;color:var(--gold);letter-spacing:.1em}
+
+  /* 초대 글 */
+  .invite p{line-height:2.2}
+  .family{margin-top:34px;display:grid;gap:10px;font-size:15px}
+  .family b{font-size:17px;margin-left:6px}
+  .family small{color:var(--soft);font-size:12px;margin:0 4px}
+
+  /* 예배 순서지 */
+  .order{background:var(--ivory)}
+  .bulletin{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:26px 22px;
+            position:relative;text-align:left}
+  .bulletin:before{content:"";position:absolute;inset:5px;border:1px solid var(--gold-l);border-radius:2px;pointer-events:none}
+  .bulletin h3{text-align:center;font-size:15px;letter-spacing:.3em;color:var(--gold);margin-bottom:6px}
+  .bulletin .lead{text-align:center;font-size:12px;color:var(--soft);margin-bottom:18px}
+  .bulletin ol{list-style:none}
+  .bulletin li{display:flex;align-items:baseline;font-size:14px;padding:6px 4px}
+  .bulletin li .t{flex:none;letter-spacing:.2em}
+  .bulletin li .dots{flex:1;border-bottom:1px dotted #cbbfa9;margin:0 8px;transform:translateY(-4px)}
+  .bulletin li .w{flex:none;color:var(--soft);font-size:13px}
+  .bulletin li.stand .t:after{content:" *";color:var(--gold)}
+  .bulletin .note{font-size:11px;color:var(--soft);text-align:right;margin-top:10px}
+
+  /* 달력 */
+  .cal{margin:0 auto;max-width:300px}
+  .cal .month{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.2em;color:var(--gold);margin-bottom:12px}
+  .cal table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+  .cal th{font-weight:400;color:var(--soft);font-size:12px;padding:6px 0}
+  .cal td{padding:7px 0;height:38px}
+  .cal th:first-child,.cal td:first-child{color:#c0756b}
+  .cal td.day span{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:50%;
+       background:var(--gold);color:#fff}
+  .dday{margin-top:26px;font-size:15px}
+  .dday b{color:var(--gold);font-size:18px}
+  .count{display:flex;justify-content:center;gap:14px;margin-top:16px}
+  .count div{min-width:56px}
+  .count strong{display:block;font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;line-height:1.2}
+  .count small{font-size:11px;color:var(--soft);letter-spacing:.1em}
+
+  /* 갤러리 */
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .gallery-grid figure{aspect-ratio:1;background:linear-gradient(140deg,#ece3d5,#d7c8b1);cursor:pointer;
+       display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;overflow:hidden}
+  .gallery-grid figure img{width:100%;height:100%;object-fit:cover}
+  .lightbox{position:fixed;inset:0;background:rgba(20,16,12,.92);display:none;align-items:center;justify-content:center;z-index:20}
+  .lightbox.on{display:flex}
+  .lightbox img,.lightbox .ph{max-width:92vw;max-height:80vh}
+  .lightbox .ph{width:80vw;max-width:400px;aspect-ratio:3/4;background:linear-gradient(140deg,#ece3d5,#c9b79c);
+       display:flex;align-items:center;justify-content:center;color:#fff}
+  .lightbox button{position:absolute;top:16px;right:18px;background:none;border:0;color:#fff;font-size:30px;cursor:pointer}
+
+  /* 오시는 길 */
+  .place b{font-size:17px}
+  .map-btns{display:flex;gap:8px;justify-content:center;margin:20px 0 26px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);
+       font-size:13px;color:var(--ink);text-decoration:none;cursor:pointer;font-family:inherit}
+  .btn.gold{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .way{text-align:left;font-size:14px;border-top:1px solid var(--line)}
+  .way div{padding:14px 2px;border-bottom:1px solid var(--line)}
+  .way h4{font-size:13px;color:var(--gold);margin-bottom:4px;letter-spacing:.1em}
+
+  /* 마음 전하실 곳 */
+  .acc{border:1px solid var(--line);border-radius:6px;margin-bottom:10px;text-align:left;overflow:hidden}
+  .acc summary{list-style:none;padding:14px 18px;cursor:pointer;font-size:15px;display:flex;justify-content:space-between;background:var(--ivory)}
+  .acc summary::-webkit-details-marker{display:none}
+  .acc summary:after{content:"＋";color:var(--gold)}
+  .acc[open] summary:after{content:"－"}
+  .acc .row{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--line);font-size:13px}
+  .acc .row small{display:block;color:var(--soft)}
+
+  /* 안내·기도 */
+  .notice ul{list-style:none;text-align:left;font-size:14px;display:grid;gap:10px}
+  .notice li{padding-left:18px;position:relative}
+  .notice li:before{content:"✦";position:absolute;left:0;color:var(--gold-l);font-size:11px;top:3px}
+
+  footer{padding:46px 28px 60px;text-align:center;background:var(--ivory);border-top:1px solid var(--line)}
+  footer p{font-size:14px;line-height:2}
+  .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:rgba(59,53,48,.92);color:#fff;
+       padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;z-index:30}
+  .toast.on{opacity:1}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ① 표지 -->
+  <section class="cover">
+    <div class="cover-photo" id="coverPhoto">메인 사진</div>
+    <div class="cover-text">
+      <div class="cross"></div>
+      <p class="en">Wedding Worship</p>
+      <p class="names" id="coverNames"></p>
+      <p class="when" id="coverWhen"></p>
+    </div>
+  </section>
+
+  <!-- ② 말씀 -->
+  <section class="verse reveal">
+    <p class="en">The Word</p>
+    <h2>말씀</h2>
+    <blockquote id="verseText"></blockquote>
+    <cite id="verseRef"></cite>
+  </section>
+
+  <!-- ③ 초대 글 -->
+  <section class="invite reveal">
+    <p class="en">Invitation</p>
+    <h2>결혼예배에 초대합니다</h2>
+    <p id="inviteText"></p>
+    <div class="family" id="family"></div>
+  </section>
+
+  <!-- ④ 예배 순서 -->
+  <section class="order reveal">
+    <p class="en">Order of Worship</p>
+    <h2>예배 순서</h2>
+    <div class="bulletin">
+      <h3>결 혼 예 배</h3>
+      <p class="lead" id="officiant"></p>
+      <ol id="orderList"></ol>
+      <p class="note">* 표시는 일어서서 함께합니다</p>
+    </div>
+  </section>
+
+  <!-- ⑤ 일시 -->
+  <section class="reveal">
+    <p class="en">Date</p>
+    <h2 id="dateTitle"></h2>
+    <div class="cal">
+      <p class="month" id="calMonth"></p>
+      <table><thead><tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead>
+      <tbody id="calBody"></tbody></table>
+    </div>
+    <div class="count" id="count"></div>
+    <p class="dday" id="dday"></p>
+  </section>
+
+  <!-- ⑥ 갤러리 -->
+  <section class="reveal">
+    <p class="en">Gallery</p>
+    <h2>우리의 시간</h2>
+    <div class="gallery-grid" id="gallery"></div>
+  </section>
+
+  <!-- ⑦ 오시는 길 -->
+  <section class="place reveal">
+    <p class="en">Location</p>
+    <h2>오시는 길</h2>
+    <p><b id="placeName"></b></p>
+    <p class="muted" id="placeAddr"></p>
+    <div class="map-btns">
+      <a class="btn" id="naverBtn" target="_blank" rel="noopener">네이버 지도</a>
+      <a class="btn" id="kakaoBtn" target="_blank" rel="noopener">카카오맵</a>
+      <button class="btn" id="addrCopy">주소 복사</button>
+    </div>
+    <div class="way" id="way"></div>
+  </section>
+
+  <!-- ⑧ 마음 전하실 곳 -->
+  <section class="reveal">
+    <p class="en">With Heart</p>
+    <h2>마음 전하실 곳</h2>
+    <p class="muted" style="margin-bottom:22px">참석이 어려우신 분들을 위해 기재했습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
+    <div id="accounts"></div>
+  </section>
+
+  <!-- ⑨ 안내 -->
+  <section class="notice reveal">
+    <p class="en">Notice</p>
+    <h2>안내 말씀</h2>
+    <ul id="notices"></ul>
+  </section>
+
+  <footer>
+    <div class="cross"></div>
+    <p id="closing"></p>
+    <div class="map-btns" style="margin-top:22px">
+      <button class="btn gold" id="shareBtn">청첩장 공유하기</button>
+    </div>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox"><button aria-label="닫기">×</button><div id="lbInner"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   ✏️ 여기만 고치면 청첩장 전체가 바뀌어요
+   (지금 값은 모두 예시입니다)
+   ========================================================= */
+const WEDDING = {
+  groom: { name: "신랑이름", father: "아버지", mother: "어머니", order: "장남",
+           account: { bank: "은행", number: "000-0000-0000", holder: "신랑이름" } },
+  bride: { name: "신부이름", father: "아버지", mother: "어머니", order: "장녀",
+           account: { bank: "은행", number: "000-0000-0000", holder: "신부이름" } },
+  parentAccounts: [
+    { side: "신랑측", label: "아버지", bank: "은행", number: "000-0000-0000", holder: "아버지" },
+    { side: "신부측", label: "아버지", bank: "은행", number: "000-0000-0000", holder: "아버지" }
+  ],
+  // 예식 일시 (24시간제)
+  date: "2028-04-22T12:00:00+09:00",
+  place: { name: "○○교회 본당", addr: "주소를 입력해 주세요", query: "○○교회" },
+  ways: [
+    { t: "지하철", d: "○호선 ○○역 ○번 출구, 도보 5분" },
+    { t: "버스", d: "○○ 정류장 하차 (간선 000, 지선 0000)" },
+    { t: "주차", d: "교회 주차장 이용 가능 (2시간 무료)" }
+  ],
+  // 말씀: 개역한글(저작권 만료 번역) 기준
+  verse: { text: "한 사람이면 패하겠거니와<br>두 사람이면 능히 당하나니<br>삼겹 줄은 쉽게 끊어지지 아니하느니라", ref: "전도서 4장 12절" },
+  invite: "서로 다른 길을 걸어온 두 사람이<br>하나님의 인도하심 안에서 만나<br>이제 한 가정을 이루려 합니다.<br><br>믿음 위에 세워질 저희의 첫걸음에<br>함께 예배하며 축복해 주시면<br>더없는 기쁨이겠습니다.",
+  officiant: "주례 · ○○○ 목사 (○○교회)",
+  order: [
+    ["전 주", "반주자"], ["입 장", "신랑·신부"], ["찬 송", "다같이", true], ["기 도", "○○○ 장로"],
+    ["성경봉독", "사회자"], ["말 씀", "○○○ 목사"], ["혼인서약", "신랑·신부"], ["성혼선포", "주례자"],
+    ["축 가", "○○○"], ["인 사", "신랑·신부"], ["축 도", "○○○ 목사", true], ["행 진", "신랑·신부"]
+  ],
+  photos: 9,          // 사진 장수 (images/1.jpg ~ images/9.jpg 를 올리면 자동으로 보여요)
+  coverPhoto: "images/cover.jpg",
+  notices: [
+    "예배는 정시에 시작합니다. 10분 전까지 착석해 주세요.",
+    "예배 후 같은 건물 ○층에서 식사가 준비되어 있습니다.",
+    "화환은 정중히 사양합니다. 기도로 함께해 주세요.",
+    "예배 중에는 휴대폰을 무음으로 해 주시면 감사하겠습니다."
+  ],
+  closing: "저희 두 사람의 앞날을 위해<br>함께 기도해 주시는 모든 분들께<br>감사드립니다."
+};
+
+/* ===================== 아래는 고칠 필요 없어요 ===================== */
+const $ = id => document.getElementById(id);
+const W = WEDDING, d = new Date(W.date);
+const DAYS = ["일","월","화","수","목","금","토"];
+const hh = d.getHours(), mm = d.getMinutes();
+const timeStr = `${hh < 12 ? "오전" : "오후"} ${hh % 12 || 12}시${mm ? " " + mm + "분" : ""}`;
+const dateStr = `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${DAYS[d.getDay()]}요일`;
+
+$("coverNames").innerHTML = `${W.groom.name}<span>&amp;</span>${W.bride.name}`;
+$("coverWhen").innerHTML = `${dateStr} ${timeStr}<br>${W.place.name}`;
+$("verseText").innerHTML = W.verse.text;
+$("verseRef").textContent = `${W.verse.ref} (개역한글)`;
+$("inviteText").innerHTML = W.invite;
+$("family").innerHTML = [W.groom, W.bride].map(p =>
+  `<div>${p.father} · ${p.mother}<small>의 ${p.order}</small><b>${p.name}</b></div>`).join("");
+$("officiant").textContent = W.officiant;
+$("orderList").innerHTML = W.order.map(([t, w, stand]) =>
+  `<li class="${stand ? "stand" : ""}"><span class="t">${t}</span><span class="dots"></span><span class="w">${w}</span></li>`).join("");
+
+// 달력
+$("dateTitle").textContent = dateStr;
+$("calMonth").textContent = `${d.getFullYear()}. ${String(d.getMonth()+1).padStart(2,"0")}`;
+const first = new Date(d.getFullYear(), d.getMonth(), 1).getDay();
+const last = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+let cells = Array(first).fill("").concat([...Array(last)].map((_, i) => i + 1));
+while (cells.length % 7) cells.push("");
+let rows = "";
+for (let i = 0; i < cells.length; i += 7)
+  rows += "<tr>" + cells.slice(i, i+7).map(c =>
+    c === d.getDate() ? `<td class="day"><span>${c}</span></td>` : `<td>${c}</td>`).join("") + "</tr>";
+$("calBody").innerHTML = rows;
+
+function tick(){
+  const diff = d - new Date();
+  if (diff <= 0) { $("count").innerHTML = ""; $("dday").innerHTML = "두 사람이 <b>부부</b>가 되었습니다 🤍"; return; }
+  const s = Math.floor(diff/1000);
+  const parts = [[Math.floor(s/86400),"DAYS"],[Math.floor(s%86400/3600),"HOUR"],[Math.floor(s%3600/60),"MIN"],[s%60,"SEC"]];
+  $("count").innerHTML = parts.map(([v,l]) => `<div><strong>${v}</strong><small>${l}</small></div>`).join("");
+  $("dday").innerHTML = `${W.groom.name} ♥ ${W.bride.name}의 결혼예배가 <b>${Math.floor(diff/86400000)}일</b> 남았습니다`;
+}
+tick(); setInterval(tick, 1000);
+
+// 사진 (파일이 있으면 보여주고, 없으면 자리만 표시)
+function photo(el, src, label){
+  const img = new Image();
+  img.onload = () => { el.textContent = ""; el.appendChild(img); };
+  img.src = src; img.alt = label; el.textContent = label;
+}
+photo($("coverPhoto"), W.coverPhoto, "메인 사진");
+$("gallery").innerHTML = [...Array(W.photos)].map((_, i) => `<figure data-i="${i+1}"></figure>`).join("");
+document.querySelectorAll("#gallery figure").forEach(f => {
+  photo(f, `images/${f.dataset.i}.jpg`, `사진 ${f.dataset.i}`);
+  f.onclick = () => {
+    const img = f.querySelector("img");
+    $("lbInner").innerHTML = img ? `<img src="${img.src}" alt="">` : `<div class="ph">사진 ${f.dataset.i}</div>`;
+    $("lightbox").classList.add("on");
+  };
+});
+$("lightbox").onclick = () => $("lightbox").classList.remove("on");
+
+// 오시는 길
+$("placeName").textContent = W.place.name;
+$("placeAddr").textContent = W.place.addr;
+$("naverBtn").href = "https://map.naver.com/p/search/" + encodeURIComponent(W.place.query);
+$("kakaoBtn").href = "https://map.kakao.com/link/search/" + encodeURIComponent(W.place.query);
+$("way").innerHTML = W.ways.map(w => `<div><h4>${w.t}</h4>${w.d}</div>`).join("");
+
+// 계좌
+const row = a => `<div class="row"><div>${a.bank} ${a.number}<small>${a.label ? a.label + " " : ""}${a.holder}</small></div>
+  <button class="btn" data-copy="${a.bank} ${a.number} ${a.holder}">복사</button></div>`;
+const side = (title, own, parents) =>
+  `<details class="acc"><summary>${title}</summary>${row(own)}${parents.map(row).join("")}</details>`;
+$("accounts").innerHTML =
+  side("신랑측 계좌번호", W.groom.account, W.parentAccounts.filter(a => a.side === "신랑측")) +
+  side("신부측 계좌번호", W.bride.account, W.parentAccounts.filter(a => a.side === "신부측"));
+
+$("notices").innerHTML = W.notices.map(n => `<li>${n}</li>`).join("");
+$("closing").innerHTML = W.closing;
+
+// 복사 · 공유
+function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1800); }
+async function copy(text, msg){
+  try { await navigator.clipboard.writeText(text); toast(msg); }
+  catch(e){ const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast(msg); } catch(_) { toast("복사가 지원되지 않아요"); } ta.remove(); }
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-copy]"); if (b) copy(b.dataset.copy, "계좌번호를 복사했어요"); });
+$("addrCopy").onclick = () => copy(W.place.addr, "주소를 복사했어요");
+$("shareBtn").onclick = async () => {
+  const data = { title: "결혼예배에 초대합니다", text: `${W.groom.name} ♥ ${W.bride.name} 결혼예배`, url: location.href };
+  if (navigator.share) { try { await navigator.share(data); } catch(_) {} }
+  else copy(location.href, "청첩장 주소를 복사했어요");
+};
+
+// 스크롤 등장 효과
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
