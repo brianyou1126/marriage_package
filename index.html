@@ -98,7 +98,6 @@
   .lightbox img,.lightbox .ph{max-width:92vw;max-height:80vh}
   .lightbox .ph{width:80vw;max-width:400px;aspect-ratio:3/4;background:linear-gradient(140deg,#ece3d5,#c9b79c);
        display:flex;align-items:center;justify-content:center;color:#fff}
-  .lightbox button{position:absolute;top:16px;right:18px;background:none;border:0;color:#fff;font-size:30px;cursor:pointer}
 
   /* 오시는 길 */
   .place b{font-size:17px}
@@ -129,6 +128,41 @@
   .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:rgba(59,53,48,.92);color:#fff;
        padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;z-index:30}
   .toast.on{opacity:1}
+
+  /* 연락하기 */
+  .tel{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border:1px solid var(--line);
+       border-radius:50%;font-size:13px;text-decoration:none;margin-left:6px;vertical-align:middle;background:var(--paper)}
+  .family .tel{width:26px;height:26px;font-size:12px}
+  .nav-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 10px}
+  .nav-btns .btn{width:100%;text-align:center}
+  .gallery-grid figure.hide{display:none}
+
+  /* 라이트박스 넘기기 */
+  .lightbox .lb-close{position:absolute;top:16px;right:18px;background:none;border:0;color:#fff;font-size:30px;cursor:pointer}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);border:0;color:#fff;
+          width:40px;height:56px;font-size:30px;cursor:pointer;border-radius:6px}
+  .lb-nav.prev{left:8px}.lb-nav.next{right:8px}
+  .lb-count{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-size:13px;letter-spacing:.2em}
+
+  /* 음악 버튼 */
+  .music{position:fixed;top:14px;right:max(14px,calc(50% - 206px));z-index:15;width:38px;height:38px;border-radius:50%;
+         border:1px solid var(--line);background:rgba(255,253,249,.9);color:var(--gold);font-size:17px;cursor:pointer;
+         box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  .music.on{background:var(--gold);color:#fff;border-color:var(--gold);animation:spin 4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* 모달 */
+  .modal{position:fixed;inset:0;background:rgba(30,24,18,.55);display:none;align-items:center;justify-content:center;z-index:25;padding:20px}
+  .modal.on{display:flex}
+  .sheet{background:var(--paper);border-radius:12px;padding:30px 24px 22px;width:100%;max-width:360px;text-align:center}
+  .sheet.tall{padding:12px 12px 16px;max-width:420px}
+  .sheet h3{font-size:18px;margin-bottom:14px}
+  .sheet p{margin-bottom:20px;line-height:1.9}
+  .sheet iframe{width:100%;height:68vh;border:0;border-radius:8px;margin-bottom:10px;background:#fff}
+  .plist{text-align:left;margin-bottom:18px}
+  .plist h4{font-size:13px;color:var(--gold);letter-spacing:.1em;margin:14px 0 4px}
+  .plist .p{display:flex;align-items:center;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--line);font-size:15px}
+  .plist .p small{color:var(--soft);font-size:12px;margin-right:6px}
 
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
   .reveal.in{opacity:1;transform:none}
@@ -163,6 +197,9 @@
     <h2>결혼예배에 초대합니다</h2>
     <p id="inviteText"></p>
     <div class="family" id="family"></div>
+    <div class="map-btns" style="margin-top:26px">
+      <button class="btn" id="parentsBtn">혼주에게 연락하기</button>
+    </div>
   </section>
 
   <!-- ④ 예배 순서 -->
@@ -195,17 +232,22 @@
     <p class="en">Gallery</p>
     <h2>우리의 시간</h2>
     <div class="gallery-grid" id="gallery"></div>
+    <button class="btn" id="moreBtn" style="margin-top:18px">사진 더 보기 ⌄</button>
   </section>
 
   <!-- ⑦ 오시는 길 -->
   <section class="place reveal">
     <p class="en">Location</p>
     <h2>오시는 길</h2>
-    <p><b id="placeName"></b></p>
+    <p><b id="placeName"></b> <a class="tel" id="placeTel" aria-label="교회에 전화하기">📞</a></p>
     <p class="muted" id="placeAddr"></p>
-    <div class="map-btns">
+    <div class="nav-btns">
       <a class="btn" id="naverBtn" target="_blank" rel="noopener">네이버 지도</a>
       <a class="btn" id="kakaoBtn" target="_blank" rel="noopener">카카오맵</a>
+      <button class="btn" id="tmapBtn">티맵</button>
+      <button class="btn" id="kakaoNaviBtn">카카오내비</button>
+    </div>
+    <div class="map-btns" style="margin-top:0">
       <button class="btn" id="addrCopy">주소 복사</button>
     </div>
     <div class="way" id="way"></div>
@@ -219,7 +261,18 @@
     <div id="accounts"></div>
   </section>
 
-  <!-- ⑨ 안내 -->
+  <!-- ⑨ 방명록 (구글폼) -->
+  <section class="reveal" id="guestbook">
+    <p class="en">Guestbook</p>
+    <h2>축복의 메시지</h2>
+    <p class="muted" style="margin-bottom:20px">두 사람에게 축복과 기도의 말을 남겨 주세요.<br>남겨 주신 글은 소중히 간직하겠습니다.</p>
+    <div class="map-btns">
+      <button class="btn gold" id="gbWrite">메시지 남기기</button>
+      <a class="btn" id="gbView" target="_blank" rel="noopener">메시지 보기</a>
+    </div>
+  </section>
+
+  <!-- ⑩ 안내 -->
   <section class="notice reveal">
     <p class="en">Notice</p>
     <h2>안내 말씀</h2>
@@ -235,7 +288,44 @@
   </footer>
 </div>
 
-<div class="lightbox" id="lightbox"><button aria-label="닫기">×</button><div id="lbInner"></div></div>
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" aria-label="닫기">×</button>
+  <button class="lb-nav prev" aria-label="이전 사진">‹</button>
+  <div id="lbInner"></div>
+  <button class="lb-nav next" aria-label="다음 사진">›</button>
+  <p class="lb-count" id="lbCount"></p>
+</div>
+
+<button class="music" id="musicBtn" aria-label="배경음악 켜기" hidden>♪</button>
+<audio id="bgm" loop preload="none"></audio>
+
+<!-- 혼주 연락처 -->
+<div class="modal" id="parentsModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <div class="sheet">
+    <h3 id="pmTitle">혼주에게 연락하기</h3>
+    <div id="parentsList"></div>
+    <button class="btn" data-close>닫기</button>
+  </div>
+</div>
+
+<!-- 당일 팝업 -->
+<div class="modal" id="todayModal" role="dialog" aria-modal="true" aria-labelledby="tdTitle">
+  <div class="sheet">
+    <div class="cross"></div>
+    <h3 id="tdTitle">Wedding Day 🤍</h3>
+    <p id="todayText"></p>
+    <button class="btn gold" data-close>확인</button>
+  </div>
+</div>
+
+<!-- 방명록 폼 -->
+<div class="modal" id="gbModal" role="dialog" aria-modal="true" aria-label="축복의 메시지 남기기">
+  <div class="sheet tall">
+    <iframe id="gbFrame" title="축복의 메시지 남기기" loading="lazy"></iframe>
+    <button class="btn" data-close>닫기</button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -244,17 +334,30 @@
    (지금 값은 모두 예시입니다)
    ========================================================= */
 const WEDDING = {
+  // phone: 숫자만 또는 하이픈 포함 (비워 두면 버튼이 숨겨져요)
   groom: { name: "신랑이름", father: "아버지", mother: "어머니", order: "장남",
+           phone: "010-0000-0000", fatherPhone: "010-0000-0000", motherPhone: "010-0000-0000",
            account: { bank: "은행", number: "000-0000-0000", holder: "신랑이름" } },
   bride: { name: "신부이름", father: "아버지", mother: "어머니", order: "장녀",
+           phone: "010-0000-0000", fatherPhone: "010-0000-0000", motherPhone: "010-0000-0000",
            account: { bank: "은행", number: "000-0000-0000", holder: "신부이름" } },
+  // 방명록: 구글폼 주소 (폼 만들고 '보내기 → 링크' 주소를 붙여 넣으세요)
+  guestbookForm: "",
+  // 방명록 메시지 공개용: 응답 시트를 '웹에 게시'한 주소 (선택, 비워 두면 '메시지 보기' 숨김)
+  guestbookView: "",
+  // 배경음악: music/bgm.mp3 파일을 올리면 버튼이 생겨요 (처음엔 꺼진 상태)
+  bgm: "music/bgm.mp3",
+  // 카카오내비 바로 실행용 JavaScript 키 (선택, 비워 두면 카카오맵 길찾기로 열려요)
+  kakaoJsKey: "",
   parentAccounts: [
     { side: "신랑측", label: "아버지", bank: "은행", number: "000-0000-0000", holder: "아버지" },
     { side: "신부측", label: "아버지", bank: "은행", number: "000-0000-0000", holder: "아버지" }
   ],
   // 예식 일시 (24시간제)
   date: "2028-04-22T12:00:00+09:00",
-  place: { name: "○○교회 본당", addr: "주소를 입력해 주세요", query: "○○교회" },
+  // lat/lng: 네이버·카카오 지도에서 교회를 찾아 좌표를 넣으면 티맵·카카오내비가 정확히 안내해요
+  place: { name: "○○교회 본당", addr: "주소를 입력해 주세요", query: "○○교회",
+           phone: "02-000-0000", lat: 37.5665, lng: 126.9780 },
   ways: [
     { t: "지하철", d: "○호선 ○○역 ○번 출구, 도보 5분" },
     { t: "버스", d: "○○ 정류장 하차 (간선 000, 지선 0000)" },
@@ -269,7 +372,7 @@ const WEDDING = {
     ["성경봉독", "사회자"], ["말 씀", "○○○ 목사"], ["혼인서약", "신랑·신부"], ["성혼선포", "주례자"],
     ["축 가", "○○○"], ["인 사", "신랑·신부"], ["축 도", "○○○ 목사", true], ["행 진", "신랑·신부"]
   ],
-  photos: 9,          // 사진 장수 (images/1.jpg ~ images/9.jpg 를 올리면 자동으로 보여요)
+  photos: 15,         // 사진 장수 (images/1.jpg ~ images/15.jpg 를 올리면 자동으로 보여요, 9장 넘으면 '더 보기')
   coverPhoto: "images/cover.jpg",
   notices: [
     "예배는 정시에 시작합니다. 10분 전까지 착석해 주세요.",
@@ -293,8 +396,28 @@ $("coverWhen").innerHTML = `${dateStr} ${timeStr}<br>${W.place.name}`;
 $("verseText").innerHTML = W.verse.text;
 $("verseRef").textContent = `${W.verse.ref} (개역한글)`;
 $("inviteText").innerHTML = W.invite;
+const num = s => (s || "").replace(/[^0-9]/g, "");
+const callBtns = (phone, who) => num(phone)
+  ? `<a class="tel" href="tel:${num(phone)}" aria-label="${who}에게 전화하기">📞</a><a class="tel" href="sms:${num(phone)}" aria-label="${who}에게 문자하기">💬</a>` : "";
 $("family").innerHTML = [W.groom, W.bride].map(p =>
-  `<div>${p.father} · ${p.mother}<small>의 ${p.order}</small><b>${p.name}</b></div>`).join("");
+  `<div>${p.father} · ${p.mother}<small>의 ${p.order}</small><b>${p.name}</b>${callBtns(p.phone, p.name)}</div>`).join("");
+
+// 혼주 연락처
+const pRow = (label, name, phone) => num(phone)
+  ? `<div class="p"><span><small>${label}</small>${name}</span><span>${callBtns(phone, name)}</span></div>` : "";
+const parentsHtml = [["신랑측", W.groom], ["신부측", W.bride]].map(([side, p]) => {
+  const rows = pRow("아버지", p.father, p.fatherPhone) + pRow("어머니", p.mother, p.motherPhone);
+  return rows ? `<h4>${side}</h4>${rows}` : "";
+}).join("");
+$("parentsList").innerHTML = `<div class="plist">${parentsHtml}</div>`;
+if (!parentsHtml) $("parentsBtn").hidden = true;
+$("parentsBtn").onclick = () => openModal("parentsModal");
+
+// 모달 공통
+function openModal(id){ $(id).classList.add("on"); }
+document.querySelectorAll(".modal").forEach(m => m.addEventListener("click", e => {
+  if (e.target === m || e.target.closest("[data-close]")) m.classList.remove("on");
+}));
 $("officiant").textContent = W.officiant;
 $("orderList").innerHTML = W.order.map(([t, w, stand]) =>
   `<li class="${stand ? "stand" : ""}"><span class="t">${t}</span><span class="dots"></span><span class="w">${w}</span></li>`).join("");
@@ -329,16 +452,40 @@ function photo(el, src, label){
   img.src = src; img.alt = label; el.textContent = label;
 }
 photo($("coverPhoto"), W.coverPhoto, "메인 사진");
-$("gallery").innerHTML = [...Array(W.photos)].map((_, i) => `<figure data-i="${i+1}"></figure>`).join("");
-document.querySelectorAll("#gallery figure").forEach(f => {
+const FIRST = 9;
+$("gallery").innerHTML = [...Array(W.photos)].map((_, i) =>
+  `<figure data-i="${i+1}" class="${i >= FIRST ? "hide" : ""}"></figure>`).join("");
+const figs = [...document.querySelectorAll("#gallery figure")];
+let cur = 0;
+function showPhoto(i){
+  cur = (i + figs.length) % figs.length;
+  const f = figs[cur], img = f.querySelector("img");
+  $("lbInner").innerHTML = img ? `<img src="${img.src}" alt="사진 ${cur+1}">` : `<div class="ph">사진 ${cur+1}</div>`;
+  $("lbCount").textContent = `${cur+1} / ${figs.length}`;
+}
+figs.forEach((f, i) => {
   photo(f, `images/${f.dataset.i}.jpg`, `사진 ${f.dataset.i}`);
-  f.onclick = () => {
-    const img = f.querySelector("img");
-    $("lbInner").innerHTML = img ? `<img src="${img.src}" alt="">` : `<div class="ph">사진 ${f.dataset.i}</div>`;
-    $("lightbox").classList.add("on");
-  };
+  f.onclick = () => { showPhoto(i); $("lightbox").classList.add("on"); };
 });
-$("lightbox").onclick = () => $("lightbox").classList.remove("on");
+if (W.photos <= FIRST) $("moreBtn").hidden = true;
+$("moreBtn").onclick = () => { figs.forEach(f => f.classList.remove("hide")); $("moreBtn").hidden = true; };
+const lb = $("lightbox");
+lb.querySelector(".prev").onclick = e => { e.stopPropagation(); showPhoto(cur - 1); };
+lb.querySelector(".next").onclick = e => { e.stopPropagation(); showPhoto(cur + 1); };
+lb.onclick = e => { if (!e.target.closest(".lb-nav")) lb.classList.remove("on"); };
+let sx = null;
+lb.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener("touchend", e => {
+  if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+  if (Math.abs(dx) > 40) { showPhoto(cur + (dx < 0 ? 1 : -1)); lb.dataset.swiped = "1"; setTimeout(() => delete lb.dataset.swiped, 300); }
+});
+lb.addEventListener("click", e => { if (lb.dataset.swiped) { e.stopImmediatePropagation(); lb.classList.add("on"); } }, true);
+document.addEventListener("keydown", e => {
+  if (!lb.classList.contains("on")) return;
+  if (e.key === "ArrowLeft") showPhoto(cur - 1);
+  if (e.key === "ArrowRight") showPhoto(cur + 1);
+  if (e.key === "Escape") lb.classList.remove("on");
+});
 
 // 오시는 길
 $("placeName").textContent = W.place.name;
@@ -346,6 +493,27 @@ $("placeAddr").textContent = W.place.addr;
 $("naverBtn").href = "https://map.naver.com/p/search/" + encodeURIComponent(W.place.query);
 $("kakaoBtn").href = "https://map.kakao.com/link/search/" + encodeURIComponent(W.place.query);
 $("way").innerHTML = W.ways.map(w => `<div><h4>${w.t}</h4>${w.d}</div>`).join("");
+if (num(W.place.phone)) $("placeTel").href = "tel:" + num(W.place.phone); else $("placeTel").hidden = true;
+
+// 티맵 · 카카오내비 (휴대폰에 앱이 있어야 열려요)
+const P = W.place;
+$("tmapBtn").onclick = () => {
+  if (!/Android|iPhone|iPad/i.test(navigator.userAgent)) return toast("티맵은 휴대폰에서 열 수 있어요");
+  location.href = `tmap://route?goalname=${encodeURIComponent(P.name)}&goalx=${P.lng}&goaly=${P.lat}`;
+};
+$("kakaoNaviBtn").onclick = () => {
+  if (W.kakaoJsKey && window.Kakao && Kakao.Navi) {
+    Kakao.Navi.start({ name: P.name, x: P.lng, y: P.lat, coordType: "wgs84" });
+  } else {
+    window.open(`https://map.kakao.com/link/to/${encodeURIComponent(P.name)},${P.lat},${P.lng}`, "_blank", "noopener");
+  }
+};
+if (W.kakaoJsKey) {
+  const s = document.createElement("script");
+  s.src = "https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js";
+  s.onload = () => { try { Kakao.init(W.kakaoJsKey); } catch(_) {} };
+  document.head.appendChild(s);
+}
 
 // 계좌
 const row = a => `<div class="row"><div>${a.bank} ${a.number}<small>${a.label ? a.label + " " : ""}${a.holder}</small></div>
@@ -357,6 +525,40 @@ $("accounts").innerHTML =
   side("신부측 계좌번호", W.bride.account, W.parentAccounts.filter(a => a.side === "신부측"));
 
 $("notices").innerHTML = W.notices.map(n => `<li>${n}</li>`).join("");
+
+// 방명록 (구글폼)
+if (!W.guestbookForm) $("guestbook").hidden = true;
+else {
+  const embed = W.guestbookForm.includes("?") ? W.guestbookForm + "&embedded=true" : W.guestbookForm + "?embedded=true";
+  $("gbWrite").onclick = () => {
+    if (/forms\.gle\//.test(W.guestbookForm)) return window.open(W.guestbookForm, "_blank", "noopener");
+    if (!$("gbFrame").src) $("gbFrame").src = embed;
+    openModal("gbModal");
+  };
+}
+if (W.guestbookView) $("gbView").href = W.guestbookView; else $("gbView").hidden = true;
+
+// 배경음악 (처음엔 꺼진 상태, 누르면 재생)
+const audio = $("bgm"), mb = $("musicBtn");
+if (W.bgm) {
+  fetch(W.bgm, { method: "HEAD" }).then(r => { if (r.ok) { audio.src = W.bgm; mb.hidden = false; } }).catch(() => {});
+  mb.onclick = async () => {
+    if (audio.paused) { try { await audio.play(); mb.classList.add("on"); mb.setAttribute("aria-label", "배경음악 끄기"); } catch(_) { toast("음악을 재생할 수 없어요"); } }
+    else { audio.pause(); mb.classList.remove("on"); mb.setAttribute("aria-label", "배경음악 켜기"); }
+  };
+}
+
+// 결혼식 당일 팝업 (한국 시간 기준, 하루 한 번)
+const kst = t => new Date(t.getTime() + 9 * 3600000).toISOString().slice(0, 10);
+if (kst(new Date()) === kst(d)) {
+  const key = "todaySeen-" + kst(d);
+  let seen = false; try { seen = sessionStorage.getItem(key); } catch(_) {}
+  if (!seen) {
+    $("todayText").innerHTML = `${W.groom.name} ♥ ${W.bride.name}의 결혼예배가<br>오늘 <b>${timeStr}</b>에 있습니다!`;
+    setTimeout(() => openModal("todayModal"), 600);
+    try { sessionStorage.setItem(key, "1"); } catch(_) {}
+  }
+}
 $("closing").innerHTML = W.closing;
 
 // 복사 · 공유
