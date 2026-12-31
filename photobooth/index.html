@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="혜린네컷">
+<meta name="theme-color" content="#FBF5EC">
+<title>혜린 네컷 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@700;900&family=Gowun+Batang:wght@400;700&family=Jua&family=Gaegu:wght@700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5EC;--ink:#2B2220;--sub:#8B7B70;--red:#D2373E;--red2:#B42A31;--gold:#E2B75E;--line:#EADFD0;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;overscroll-behavior:none}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;-webkit-user-select:none;user-select:none;overflow:hidden;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.s{position:fixed;inset:0;display:none;padding:max(20px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+.s.on{display:grid}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:0 40px;border-radius:999px;background:var(--red);color:#fff;font-weight:900;font-size:clamp(20px,2.6vw,28px);box-shadow:0 8px 24px rgba(210,55,62,.3);transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.line{background:#fff;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.06);border:2px solid var(--line)}
+.btn.sm{min-height:48px;padding:0 24px;font-size:18px}
+.btn:disabled{opacity:.45}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.ttl{font-weight:900;font-size:clamp(24px,3.2vw,36px);letter-spacing:-.02em}
+.sub{color:var(--sub);font-size:clamp(15px,1.8vw,19px);line-height:1.6}
+.txt{font-size:17px;color:var(--sub);padding:10px 14px;border-radius:12px}
+.txt:active{background:rgba(0,0,0,.05)}
+
+/* 1. 홈 */
+#home{grid-template-columns:1fr 1fr;align-items:center;gap:4vw}
+#home .l{display:grid;gap:3.2vh;justify-items:start}
+#logo{font-family:"Gowun Batang",serif;font-weight:700;font-size:20px;color:var(--red);display:flex;align-items:center;gap:10px;padding:6px 0}
+#logo i{width:34px;height:34px;border-radius:50%;background:var(--red);display:inline-block;position:relative}
+#logo i::after{content:"";position:absolute;inset:9px 15px;background:#fff;border-radius:2px;box-shadow:0 0 0 0 #fff}
+#logo i::before{content:"";position:absolute;left:9px;right:9px;top:13px;height:4px;background:#fff;border-radius:2px}
+#home h1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:900;font-size:clamp(48px,8vw,104px);line-height:.95;color:var(--red);letter-spacing:-.02em}
+#home h1 small{display:block;font-family:"Jua","Noto Sans KR",sans-serif;font-style:normal;font-weight:400;font-size:.42em;color:var(--ink);margin-top:.35em;letter-spacing:0}
+#home .r{position:relative;height:min(78vh,760px)}
+#home .r canvas{position:absolute;height:88%;width:auto;border-radius:6px;box-shadow:0 20px 50px rgba(80,40,20,.22);top:6%;transition:transform .6s}
+#hint{display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;color:var(--sub)}
+#warn{background:#FFF1E6;color:#B25B1A;border-color:#F4D2B5;font-weight:700}
+
+/* 2. 프레임 고르기 */
+#pick{grid-template-rows:auto minmax(0,1fr) auto;gap:2.4vh}
+#frames{display:flex;gap:clamp(14px,2vw,28px);align-items:center;justify-content:center;min-height:0}
+.fr{display:grid;gap:12px;justify-items:center;padding:14px;border-radius:22px;border:3px solid transparent;transition:.15s}
+.fr canvas{height:min(56vh,560px);width:auto;max-width:100%;border-radius:4px;box-shadow:0 10px 26px rgba(80,40,20,.18)}
+.fr.grid canvas{height:min(34vh,340px)}
+.fr b{font-size:clamp(15px,1.8vw,19px)}
+.fr small{display:block;font-size:13px;color:var(--sub);font-weight:400;text-align:center}
+.fr.on{border-color:var(--red);background:#fff}
+#pick .bot{display:flex;justify-content:center;gap:16px}
+
+/* 3. 촬영 */
+#shoot{grid-template-rows:auto minmax(0,1fr) auto;gap:14px}
+#stage{position:relative;display:grid;place-items:center;min-height:0}
+#win{position:relative;overflow:hidden;border-radius:22px;background:#222}
+#win video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#win video.flip{transform:scaleX(-1)}
+#cnt{position:absolute;inset:0;display:grid;place-items:center;font-size:min(30vh,30vw);font-weight:900;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.45);pointer-events:none;font-variant-numeric:tabular-nums}
+#cnt.pop{animation:pop .9s ease-out}
+@keyframes pop{0%{transform:scale(1.25);opacity:0}25%{opacity:1}100%{transform:scale(.9);opacity:.85}}
+#rec{position:absolute;top:16px;left:16px;display:none;align-items:center;gap:8px;background:rgba(0,0,0,.45);color:#fff;font-size:15px;font-weight:700;padding:6px 14px;border-radius:999px}
+#rec.on{display:flex}
+#rec::before{content:"";width:10px;height:10px;border-radius:50%;background:#ff4d55;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
+#flash.go{animation:flash .45s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+#roll{display:flex;gap:10px;align-items:center}
+#roll canvas,#roll span{height:64px;width:auto;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+#roll span{display:inline-block;aspect-ratio:var(--ar,1.5);background:#E9E2D7;border:2px dashed #D3C7B6;box-shadow:none}
+#num{font-weight:900;font-size:clamp(22px,2.8vw,30px)}
+#camerr{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:30px;color:#fff;font-size:20px;line-height:1.7}
+
+/* 4. 확인 */
+#review{grid-template-columns:auto minmax(0,1fr);gap:4vw;align-items:center}
+#review .pv{height:calc(100vh - 80px);height:calc(100dvh - 80px);display:grid;place-items:center}
+#rvCanvas{max-height:100%;max-width:42vw;width:auto;height:auto;border-radius:6px;box-shadow:0 16px 40px rgba(80,40,20,.22)}
+#review .side{display:grid;gap:24px;align-content:center}
+#thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:560px}
+#thumbs button{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+#thumbs canvas{display:block;width:100%;height:auto}
+#thumbs em{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-style:normal;font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px}
+#review .row{display:flex;gap:14px;flex-wrap:wrap}
+
+/* 5. 완성 */
+#done{grid-template-columns:auto minmax(0,1fr);gap:4vw;align-items:center}
+#done .pv{height:calc(100vh - 80px);height:calc(100dvh - 80px);display:grid;place-items:center;position:relative}
+#donePhoto,#doneVideo{max-height:100%;max-width:40vw;width:auto;height:auto;border-radius:6px;box-shadow:0 16px 40px rgba(80,40,20,.22);grid-area:1/1}
+#doneVideo{display:none}
+#done .side{display:grid;gap:20px;justify-items:start;align-content:center}
+#qrBox{background:#fff;padding:18px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.08);display:grid;place-items:center;position:relative}
+#qr{width:min(34vh,300px);height:min(34vh,300px);image-rendering:pixelated}
+#qrOff{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:20px;font-weight:700;color:var(--sub);background:rgba(255,255,255,.94);border-radius:24px;font-size:16px;line-height:1.6}
+.st{display:grid;gap:8px;font-size:17px}
+.st div{display:flex;align-items:center;gap:10px}
+.st i{width:22px;height:22px;border-radius:50%;border:3px solid #E5D9C9;border-top-color:var(--red);animation:spin .9s linear infinite;flex:none}
+.st i.ok{border:0;background:#2E9E6B;animation:none;position:relative}
+.st i.ok::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.st i.bad{border:0;background:#E0474C;animation:none}
+.st i.skip{border:0;background:#D8CFC2;animation:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+#done .row{display:flex;gap:12px;flex-wrap:wrap}
+#tog{display:flex;background:#EFE6DA;border-radius:999px;padding:4px}
+#tog button{padding:8px 18px;border-radius:999px;font-weight:700;font-size:15px;color:var(--sub)}
+#tog button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+
+/* 받는 화면 (휴대폰) */
+#guest{grid-template-rows:auto 1fr;justify-items:center;overflow:auto;padding-top:max(24px,env(safe-area-inset-top));-webkit-user-select:auto;user-select:auto}
+#guest .hd{text-align:center;display:grid;gap:6px;margin-bottom:18px}
+#guest .hd b{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:34px;color:var(--red)}
+#guest .box{width:min(100%,480px);display:grid;gap:16px;align-content:start;padding-bottom:40px}
+#guest .card{background:#fff;border-radius:22px;padding:16px;box-shadow:0 6px 24px rgba(80,40,20,.08);display:grid;gap:14px;justify-items:center}
+#guest .card h3{font-size:17px;justify-self:start}
+#guest img,#guest video{width:100%;height:auto;border-radius:10px;display:block;-webkit-touch-callout:default}
+#guest .btn{width:100%;min-height:56px;font-size:19px}
+.wait{display:grid;gap:12px;justify-items:center;padding:26px 0;color:var(--sub);font-size:16px;text-align:center;line-height:1.6}
+.bar{width:150px;height:8px;background:#EFE6DA;border-radius:9px;overflow:hidden;position:relative}
+.bar::after{content:"";position:absolute;inset:0 60% 0 0;background:var(--ink);border-radius:9px;animation:slide 1.2s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+.tip{font-size:14px;color:var(--sub);line-height:1.6;text-align:center}
+
+/* 운영자 설정 */
+dialog{border:0;border-radius:26px;padding:0;width:min(640px,94vw);max-height:92dvh;color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.35);-webkit-user-select:auto;user-select:auto}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+#set form{padding:clamp(20px,3vw,32px);display:grid;gap:22px}
+#set h3{font-size:17px;margin-bottom:6px}
+#set p{font-size:14px;color:var(--sub);line-height:1.6;margin-bottom:10px}
+#set label{display:grid;gap:6px;font-size:14px;font-weight:700}
+#set input[type=url],#set select{font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;width:100%;background:#fff}
+#set .chk{display:flex;align-items:center;gap:10px;font-weight:400;font-size:16px}
+#set .chk input{width:22px;height:22px;accent-color:var(--red)}
+#set .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+#msg{font-weight:700;font-size:15px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:14px 26px;border-radius:999px;font-size:17px;opacity:0;transition:.3s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+@media (orientation:portrait){
+  #frames{flex-wrap:wrap;align-content:center}
+  .fr canvas{height:min(30vh,420px)}
+  .fr.grid canvas{height:min(18vh,260px)}
+  #home{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:3vh}
+  #home .r{height:min(46vh,600px);min-height:0}
+  #review,#done{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:2.5vh}
+  #review .pv,#done .pv{height:auto;min-height:0}
+  #rvCanvas,#donePhoto,#doneVideo{max-width:80vw;max-height:52vh}
+  #thumbs{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
+  #done .side{grid-template-columns:auto 1fr;align-items:center;justify-items:start}
+  #qr{width:min(24vh,240px);height:min(24vh,240px)}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 1. 홈 -->
+<section class="s on" id="home">
+  <div class="l">
+    <button id="logo" aria-label="혜린교회 (길게 누르면 운영자 설정)"><i></i>혜린교회</button>
+    <h1>Happy<br>2027<small>새해 첫 네컷 찍어요!</small></h1>
+    <p class="sub">사진 4장을 찍으면 움직이는 영상도 함께 만들어져요.<br>마지막에 나오는 QR로 휴대폰에 바로 저장해 가세요.</p>
+    <button class="btn" id="go">📸 촬영 시작</button>
+    <div id="hint"><span class="pill" id="secPill"></span><span class="pill">사진 + 영상</span><button class="pill" id="warn" hidden>QR 연결이 아직 안 됐어요 (운영자 설정)</button></div>
+  </div>
+  <div class="r" aria-hidden="true" id="fan"></div>
+</section>
+
+<!-- 2. 프레임 고르기 -->
+<section class="s" id="pick">
+  <div class="top"><p class="ttl">프레임을 골라 주세요</p><button class="txt" data-home>처음으로</button></div>
+  <div id="frames"></div>
+  <div class="bot"><button class="btn" id="pickGo">이 프레임으로 찍기</button></div>
+</section>
+
+<!-- 3. 촬영 -->
+<section class="s" id="shoot">
+  <div class="top"><p id="num">1 / 4</p><div><button class="txt" id="turn">카메라 전환</button><button class="txt" data-home>그만 찍기</button></div></div>
+  <div id="stage"><div id="win"><video id="v" playsinline muted autoplay></video><div id="rec">영상 녹화 중</div><div id="cnt"></div><div id="camerr"></div></div></div>
+  <div class="top"><div id="roll"></div><p class="sub" id="cue">화면을 보고 포즈!</p></div>
+</section>
+
+<!-- 4. 확인 -->
+<section class="s" id="review">
+  <div class="pv"><canvas id="rvCanvas"></canvas></div>
+  <div class="side">
+    <p class="ttl">마음에 드세요?</p>
+    <p class="sub">다시 찍고 싶은 컷을 누르면 그 컷만 다시 찍어요.</p>
+    <div id="thumbs"></div>
+    <div class="row"><button class="btn" id="finish">완성하기 ✨</button><button class="btn line" data-home>처음으로</button></div>
+  </div>
+</section>
+
+<!-- 5. 완성 + QR -->
+<section class="s" id="done">
+  <div class="pv"><img id="donePhoto" alt="완성된 네컷 사진"><video id="doneVideo" playsinline muted loop autoplay></video></div>
+  <div class="side">
+    <div id="tog"><button class="on" id="tPhoto">사진</button><button id="tVideo" disabled>영상</button></div>
+    <p class="ttl">QR을 찍어서 받아 가세요!</p>
+    <div id="qrBox"><canvas id="qr" width="300" height="300" aria-label="사진과 영상을 받는 QR 코드"></canvas><div id="qrOff">QR 전송이 연결되지 않았어요.<br>운영자 설정에서 연결해 주세요.</div></div>
+    <div class="st"><div><i id="sPhoto"></i><span id="tPhotoSt">사진 올리는 중</span></div><div><i id="sVideo"></i><span id="tVideoSt">움직이는 영상 만드는 중</span></div></div>
+    <div class="row"><button class="btn" data-home id="homeBtn">처음으로</button><button class="btn line sm" id="retry" hidden>다시 올리기</button><button class="btn line sm" id="padSave">이 패드에 저장</button></div>
+    <p class="sub" id="left"></p>
+  </div>
+</section>
+
+<!-- 받는 화면 (QR로 열림) -->
+<section class="s" id="guest">
+  <div class="hd"><b>Happy 2027</b><span class="sub">혜린교회 새해 네컷</span></div>
+  <div class="box">
+    <div class="card" id="gPhotoCard"><h3>📷 사진</h3><div class="wait" id="gPhotoWait"><div class="bar"></div>사진이 오고 있어요.<br>조금만 기다리면 자동으로 나타나요.</div><img id="gPhoto" alt="네컷 사진" hidden><button class="btn" id="gPhotoSave" hidden>사진 저장하기</button></div>
+    <div class="card" id="gVideoCard"><h3>🎞️ 움직이는 영상</h3><div class="wait" id="gVideoWait"><div class="bar"></div>영상을 만들고 있어요.<br>사진보다 조금 더 걸려요.</div><video id="gVideo" playsinline muted loop autoplay controls hidden></video><button class="btn" id="gVideoSave" hidden>영상 저장하기</button></div>
+    <p class="tip" id="gTip">‘저장하기’를 누른 뒤 <b>이미지 저장 / 동영상 저장</b>을 고르면 앨범에 들어가요.<br>잘 안 되면 사진을 길게 눌러 저장해 주세요.</p>
+  </div>
+</section>
+
+<!-- 운영자 설정 -->
+<dialog id="set"><form method="dialog" autocomplete="off">
+  <div class="top"><p class="ttl" style="font-size:24px">운영자 설정</p><button class="txt" value="x">닫기</button></div>
+  <section><h3>QR 전송 (구글 드라이브)</h3><p>Apps Script로 배포한 웹 앱 주소를 넣어 주세요. 사진·영상이 드라이브의 「혜린 네컷 2027」 폴더에 저장되고, QR로 받을 수 있어요.</p>
+    <label for="url">웹 앱 주소 (/exec 로 끝나요)<input id="url" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+    <div style="display:flex;gap:10px;margin-top:10px;align-items:center;flex-wrap:wrap"><button type="button" class="btn line sm" id="test">연결 테스트</button><span id="msg"></span></div>
+  </section>
+  <section><h3>촬영</h3>
+    <div class="g">
+      <label for="sec">카운트다운<select id="sec"><option value="3">3초</option><option value="5">5초</option><option value="7">7초</option><option value="10">10초</option></select></label>
+      <label for="stay">완성 화면 유지<select id="stay"><option value="45">45초</option><option value="60">60초</option><option value="90">90초</option><option value="120">2분</option></select></label>
+    </div>
+    <div style="display:grid;gap:10px;margin-top:14px">
+      <label class="chk"><input type="checkbox" id="mirror"> 거울 모드 (셀카처럼 좌우 반전)</label>
+      <label class="chk"><input type="checkbox" id="video"> 움직이는 영상도 만들기</label>
+      <label class="chk"><input type="checkbox" id="sound"> 촬영 소리</label>
+    </div>
+  </section>
+  <p class="sub" style="font-size:13px">로고를 2초 길게 누르면 이 창이 열려요. 설정은 이 패드에만 저장돼요.</p>
+</form></dialog>
+
+<div id="flash"></div>
+<div class="toast" id="toast"></div>
+
+<script src="qrcode.js"></script>
+<script src="frames.js"></script>
+<script>
+/* =========================================================
+   혜린 네컷 2027
+   - 기본 웹 앱 주소를 여기에 넣으면 패드마다 설정할 필요가 없어요.
+   ========================================================= */
+const DEFAULT_URL = '';
+const CLIP_MS = 2600;           // 컷마다 셔터 직전 영상 길이
+const VIDEO_MS = 6000;          // 완성 영상 길이 (클립 반복)
+const VIDEO_SCALE = .5;         // 영상 해상도 (사진 대비)
+
+const { FRAMES, LAYOUTS, CHURCH, render, layers } = NECUT;
+const $ = id => document.getElementById(id);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const ID_CH = 'abcdefghijkmnpqrstuvwxyz23456789';
+const newId = () => [...crypto.getRandomValues(new Uint8Array(20))].map(b => ID_CH[b & 31]).join('');
+const today = () => { const d = new Date(); return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`; };
+
+/* ---------- 설정 ---------- */
+const DEF = { url: DEFAULT_URL, sec: 5, stay: 60, mirror: true, video: true, sound: true, facing: 'user' };
+let cfg = { ...DEF };
+try { Object.assign(cfg, JSON.parse(localStorage.getItem('hyerin-necut') || '{}')); } catch {}
+const saveCfg = () => { try { localStorage.setItem('hyerin-necut', JSON.stringify(cfg)); } catch {} };
+const depId = u => (u || '').match(/\/macros\/s\/([\w-]+)\/exec/)?.[1] || '';
+
+function toast(t, ms = 2600) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), ms); }
+function show(id) { document.querySelectorAll('.s').forEach(s => s.classList.toggle('on', s.id === id)); cur = id; }
+let cur = 'home';
+
+/* ---------- 폰트 준비 (캔버스 글씨용) ---------- */
+const FONTS = ['italic 900 40px "Playfair Display"', '700 40px "Playfair Display"', 'italic 700 40px "Playfair Display"', '900 40px "Noto Serif KR"', '700 40px "Gowun Batang"', '400 40px "Gowun Batang"', '40px "Jua"', '700 40px "Gaegu"'];
+const fontsReady = Promise.race([Promise.all(FONTS.map(f => document.fonts.load(f, '가나2027Aa').catch(() => {}))), wait(4000)]);
+
+/* ---------- 소리 ---------- */
+let ac;
+function beep(f = 880, d = .1, v = .2) {
+  if (!cfg.sound) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.value = v; g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + d); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + d); } catch {}
+}
+function shutter() {
+  if (!cfg.sound) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const n = ac.createBufferSource(), b = ac.createBuffer(1, ac.sampleRate * .12, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3); n.buffer = b; const g = ac.createGain(); g.gain.value = .5; n.connect(g).connect(ac.destination); n.start(); } catch {}
+}
+
+/* ---------- 화면 꺼짐 방지 ---------- */
+let lock;
+async function keepAwake() { try { if ('wakeLock' in navigator && !lock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => lock = null); } } catch {} }
+document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && cur !== 'guest' && keepAwake());
+
+/* =========================================================
+   홈
+   ========================================================= */
+function homeScreen() {
+  stopCam(); show('home'); clearInterval(leftTimer);
+  $('secPill').textContent = `${cfg.sec}초 카운트다운 · 4컷`;
+  $('warn').hidden = !!cfg.url;
+}
+async function drawFan() {
+  await fontsReady;
+  const fan = $('fan'); fan.innerHTML = '';
+  const pick3 = [FRAMES[1], FRAMES[0], FRAMES[2]];
+  pick3.forEach((f, i) => { const c = render(document.createElement('canvas'), f, null, { date: today(), church: CHURCH }, .22);
+    c.style.left = `${8 + i * 24}%`; c.style.transform = `rotate(${(i - 1) * 6}deg)`; c.style.zIndex = i === 1 ? 2 : 1; fan.appendChild(c); });
+}
+$('go').onclick = () => { keepAwake(); openPick(); };
+document.querySelectorAll('[data-home]').forEach(b => b.onclick = () => { abortShoot = true; homeScreen(); });
+// 로고 길게 → 설정
+let pressT;
+$('logo').addEventListener('pointerdown', () => { pressT = setTimeout(openSet, 1800); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(e => $('logo').addEventListener(e, () => clearTimeout(pressT)));
+$('warn').onclick = openSet;
+
+/* =========================================================
+   프레임 고르기
+   ========================================================= */
+let frame = FRAMES[0];
+async function openPick() {
+  show('pick'); await fontsReady;
+  const box = $('frames');
+  if (!box.children.length) {
+    FRAMES.forEach(f => {
+      const b = document.createElement('button'); b.className = 'fr ' + f.layout; b.dataset.id = f.id;
+      const c = render(document.createElement('canvas'), f, null, { date: today(), church: CHURCH }, .3);
+      b.append(c); const t = document.createElement('b'); t.innerHTML = `${f.name}<small>${f.desc}</small>`; b.append(t);
+      b.onclick = () => { frame = f; box.querySelectorAll('.fr').forEach(x => x.classList.toggle('on', x === b)); };
+      box.append(b);
+    });
+  }
+  box.querySelectorAll('.fr').forEach(x => x.classList.toggle('on', x.dataset.id === frame.id));
+}
+$('pickGo').onclick = () => startShoot();
+
+/* =========================================================
+   카메라
+   ========================================================= */
+let stream = null;
+async function startCam() {
+  if (stream) return true;
+  $('camerr').style.display = 'none';
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: cfg.facing, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+    const v = $('v'); v.srcObject = stream; await v.play().catch(() => {});
+    await new Promise(r => v.videoWidth ? r() : v.addEventListener('loadedmetadata', r, { once: true }));
+    v.classList.toggle('flip', mirrorOn());
+    return true;
+  } catch (e) {
+    stream = null; $('camerr').style.display = 'grid';
+    $('camerr').innerHTML = `카메라를 열 수 없어요.<br><small>주소창의 카메라 권한을 ‘허용’으로 바꾼 뒤 새로고침해 주세요.<br>(${e.name || e})</small>`;
+    return false;
+  }
+}
+function stopCam() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } }
+const mirrorOn = () => cfg.mirror && cfg.facing === 'user';
+$('turn').onclick = async () => { cfg.facing = cfg.facing === 'user' ? 'environment' : 'user'; saveCfg(); stopCam(); await startCam(); fit(); };
+
+// 미리보기 창 비율 = 사진 칸 비율 (보이는 그대로 찍혀요)
+function fit() {
+  const L = LAYOUTS[frame.layout], b = $('stage').getBoundingClientRect(), w = Math.min(b.width, b.height * L.aspect);
+  $('win').style.width = w + 'px'; $('win').style.height = w / L.aspect + 'px';
+}
+new ResizeObserver(() => cur === 'shoot' && fit()).observe($('stage'));
+
+/* ---------- 녹화 형식 ---------- */
+const VMIME = ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
+  .find(t => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
+const canVideo = () => cfg.video && !!VMIME && !!HTMLCanvasElement.prototype.captureStream;
+
+/* =========================================================
+   촬영
+   ========================================================= */
+let shots = [];          // [{photo: canvas, clip: Blob|null}]
+let abortShoot = false, shooting = false;
+
+function grab() {
+  // 미리보기와 같은 비율로 가운데를 잘라 원본 해상도로 저장 (반전은 합성할 때)
+  const v = $('v'), L = LAYOUTS[frame.layout], vw = v.videoWidth, vh = v.videoHeight;
+  let cw = vw, ch = vw / L.aspect; if (ch > vh) { ch = vh; cw = vh * L.aspect; }
+  const k = document.createElement('canvas'); k.width = Math.round(cw); k.height = Math.round(ch);
+  k.getContext('2d').drawImage(v, (vw - cw) / 2, (vh - ch) / 2, cw, ch, 0, 0, k.width, k.height);
+  k.mirror = mirrorOn();
+  return k;
+}
+function startClip() {
+  if (!canVideo() || !stream) return null;
+  try {
+    const chunks = [], r = new MediaRecorder(stream, { mimeType: VMIME, videoBitsPerSecond: 3_000_000 });
+    const done = new Promise(res => { r.ondataavailable = e => e.data && e.data.size && chunks.push(e.data); r.onstop = () => res(chunks.length ? new Blob(chunks, { type: VMIME.split(';')[0] }) : null); r.onerror = () => res(null); });
+    r.start(); $('rec').classList.add('on');
+    return { stop: () => { try { r.state !== 'inactive' && r.stop(); } catch {} $('rec').classList.remove('on'); return done; } };
+  } catch { return null; }
+}
+async function countdownShot() {
+  const total = cfg.sec * 1000, start = performance.now(); let clip = null, last = -1;
+  const cnt = $('cnt');
+  while (true) {
+    if (abortShoot) { clip && clip.stop(); return null; }
+    const left = total - (performance.now() - start);
+    if (!clip && left <= CLIP_MS) clip = startClip();
+    const n = Math.ceil(left / 1000);
+    if (n !== last && n > 0) { last = n; cnt.textContent = n; cnt.classList.remove('pop'); void cnt.offsetWidth; cnt.classList.add('pop'); beep(n <= 3 ? 880 : 660, .09, .15); }
+    if (left <= 0) break;
+    await wait(40);
+  }
+  cnt.textContent = ''; const photo = grab(); shutter();
+  const fl = $('flash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');
+  const blob = clip ? await clip.stop() : null;
+  return { photo, clip: blob };
+}
+function thumb(k, h = 64) { const t = document.createElement('canvas'), w = Math.round(h * k.width / k.height); t.width = w * 2; t.height = h * 2; const c = t.getContext('2d'); if (k.mirror) { c.translate(t.width, 0); c.scale(-1, 1); } c.drawImage(k, 0, 0, t.width, t.height); return t; }
+function drawRoll(active) {
+  const r = $('roll'), L = LAYOUTS[frame.layout]; r.innerHTML = ''; r.style.setProperty('--ar', L.aspect);
+  for (let i = 0; i < 4; i++) { if (shots[i]) r.append(thumb(shots[i].photo)); else { const s = document.createElement('span'); if (i === active) s.style.borderColor = 'var(--red)'; r.append(s); } }
+}
+async function startShoot() {
+  abortShoot = false; shots = []; show('shoot'); fit();
+  if (!(await startCam())) return;
+  fit(); await runShots([0, 1, 2, 3]);
+}
+async function runShots(list) {
+  if (shooting) return; shooting = true;
+  try {
+    for (const i of list) {
+      if (abortShoot) return;
+      $('num').textContent = `${i + 1} / 4`; $('cue').textContent = ['첫 번째 포즈!', '두 번째, 웃어요 😊', '세 번째, 재밌게!', '마지막 컷!'][i]; drawRoll(i);
+      await wait(700);
+      const s = await countdownShot(); if (!s) return;
+      shots[i] = s; drawRoll(-1); await wait(900);
+    }
+    openReview();
+  } finally { shooting = false; }
+}
+
+/* =========================================================
+   확인 · 다시 찍기
+   ========================================================= */
+const media = () => shots.map(s => s && { src: s.photo, w: s.photo.width, h: s.photo.height, mirror: s.photo.mirror });
+async function openReview() {
+  show('review'); await fontsReady;
+  render($('rvCanvas'), frame, media(), { date: today(), church: CHURCH }, .45);
+  const t = $('thumbs'); t.innerHTML = '';
+  shots.forEach((s, i) => { const b = document.createElement('button'); b.append(thumb(s.photo, 140)); const e = document.createElement('em'); e.textContent = `${i + 1}번 다시 찍기`; b.append(e);
+    b.onclick = async () => { abortShoot = false; show('shoot'); fit(); if (await startCam()) { fit(); await runShots([i]); } }; t.append(b); });
+}
+
+/* =========================================================
+   완성 · 영상 · 업로드
+   ========================================================= */
+let job = null, leftTimer;
+$('finish').onclick = () => finish();
+
+async function finish() {
+  const J = job = { id: newId(), photo: null, video: null, vmime: '', up: { photo: 'wait', video: 'wait' } };
+  const info = { date: today(), church: CHURCH };
+  // 1) 사진
+  const big = render(document.createElement('canvas'), frame, media(), info, 1);
+  J.photo = await new Promise(r => big.toBlob(r, 'image/jpeg', .9));
+  stopCam();
+  show('done');
+  $('donePhoto').src = URL.createObjectURL(J.photo); setView('photo'); $('tVideo').disabled = true;
+  $('retry').hidden = true;
+  // 2) QR (올라가기 전에 바로 보여 줘요. 받는 화면이 기다렸다가 나타나요)
+  const on = !!cfg.url;
+  $('qrOff').style.display = on ? 'none' : 'grid';
+  drawQR(guestLink(J.id));
+  setSt('photo', on ? 'run' : 'skip', on ? '사진 올리는 중' : '사진 완성 (QR 연결 안 됨)');
+  const vOn = canVideo() && shots.every(s => s && s.clip);
+  setSt('video', vOn ? 'run' : 'skip', vOn ? '움직이는 영상 만드는 중' : (cfg.video ? '이 기기에서는 영상을 만들 수 없어요' : '영상 끔'));
+  startLeft();
+  // 3) 업로드 · 영상 만들기 (동시에)
+  if (on) upload(J, 'photo');
+  if (vOn) {
+    try {
+      const { blob, mime } = await makeVideo(info);
+      J.video = blob; J.vmime = mime;
+      if (job === J) { $('doneVideo').src = URL.createObjectURL(blob); $('tVideo').disabled = false; }
+      if (on) { setSt('video', 'run', '영상 올리는 중'); upload(J, 'video'); } else setSt('video', 'ok', '영상 완성');
+    } catch (e) { console.error(e); setSt('video', 'bad', '영상을 만들지 못했어요 (사진은 괜찮아요)'); }
+  }
+}
+function setSt(k, st, t) { if (job && cur === 'done') { const i = $(k === 'photo' ? 'sPhoto' : 'sVideo'); i.className = st === 'run' ? '' : st; $(k === 'photo' ? 'tPhotoSt' : 'tVideoSt').textContent = t; } }
+function setView(k) { $('donePhoto').style.display = k === 'photo' ? 'block' : 'none'; $('doneVideo').style.display = k === 'video' ? 'block' : 'none'; $('tPhoto').classList.toggle('on', k === 'photo'); $('tVideo').classList.toggle('on', k === 'video'); if (k === 'video') $('doneVideo').play().catch(() => {}); }
+$('tPhoto').onclick = () => setView('photo'); $('tVideo').onclick = () => setView('video');
+
+function guestLink(id) {
+  const d = depId(cfg.url), base = location.origin + location.pathname;
+  return `${base}#g=${id}${d && d !== depId(DEFAULT_URL) ? '~' + d : ''}`;
+}
+function drawQR(text) {
+  const q = qrcode(0, 'M'); q.addData(text); q.make();
+  const n = q.getModuleCount(), m = 2, c = $('qr'), px = Math.floor(600 / (n + m * 2)), size = px * (n + m * 2);
+  c.width = c.height = size; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, size, size); x.fillStyle = '#1d1514';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect((k + m) * px, (r + m) * px, px, px);
+}
+
+/* ---------- 움직이는 네컷 영상 ---------- */
+async function makeVideo(info) {
+  const Lr = layers(frame, info, VIDEO_SCALE), cv = document.createElement('canvas');
+  cv.width = Lr.bg.width; cv.height = Lr.bg.height; const c = cv.getContext('2d');
+  const vids = await Promise.all(shots.map(s => new Promise((res, rej) => {
+    const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.loop = true; v.preload = 'auto';
+    v.src = URL.createObjectURL(s.clip); v.setAttribute('playsinline', '');
+    const t = setTimeout(() => rej(new Error('clip load timeout')), 8000);
+    v.addEventListener('loadeddata', () => { clearTimeout(t); res(v); }, { once: true });
+    v.onerror = () => { clearTimeout(t); rej(new Error('clip error')); };
+    v.load();
+  })));
+  await Promise.all(vids.map(v => v.play().catch(() => {})));
+  const m = () => vids.map((v, i) => v.videoWidth ? { src: v, w: v.videoWidth, h: v.videoHeight, mirror: shots[i].photo.mirror, crop: true } : { src: shots[i].photo, w: shots[i].photo.width, h: shots[i].photo.height, mirror: shots[i].photo.mirror });
+  Lr.draw(c, m());
+  const st = cv.captureStream(30), rec = new MediaRecorder(st, { mimeType: VMIME, videoBitsPerSecond: 4_000_000 }), chunks = [];
+  rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);
+  const stopped = new Promise(r => rec.onstop = r);
+  let run = true;
+  const loop = () => { if (!run) return; Lr.draw(c, m()); requestAnimationFrame(loop); };
+  // 화면이 가려져도 멈추지 않게 타이머로도 그려요
+  const iv = setInterval(() => run && Lr.draw(c, m()), 1000 / 30);
+  rec.start(500); loop();
+  await wait(VIDEO_MS);
+  run = false; clearInterval(iv); rec.stop(); await stopped;
+  vids.forEach(v => { v.pause(); URL.revokeObjectURL(v.src); });
+  const mime = VMIME.split(';')[0];
+  return { blob: new Blob(chunks, { type: mime }), mime };
+}
+
+/* ---------- 업로드 (구글 Apps Script) ---------- */
+const b64 = b => new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result.split(',')[1]); f.onerror = no; f.readAsDataURL(b); });
+async function upload(J, kind) {
+  const blob = kind === 'photo' ? J.photo : J.video, mime = kind === 'photo' ? 'image/jpeg' : J.vmime;
+  const label = kind === 'photo' ? '사진' : '영상';
+  J.up[kind] = 'run'; if (job === J) setSt(kind, 'run', `${label} 올리는 중`);
+  const data = await b64(blob);
+  for (let a = 1; a <= 3; a++) {
+    try {
+      const r = await fetch(cfg.url, { method: 'POST', body: JSON.stringify({ id: J.id, kind, mime, data }) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || 'fail');
+      J.up[kind] = 'ok'; if (job === J) setSt(kind, 'ok', `${label} 보내기 완료 — QR로 받을 수 있어요`);
+      return true;
+    } catch (e) {
+      console.warn(kind, a, e);
+      if (job === J) setSt(kind, 'run', `${label} 다시 보내는 중 (${a}/3)`);
+      await wait(1500 * a);
+    }
+  }
+  J.up[kind] = 'bad'; if (job === J) { setSt(kind, 'bad', `${label}을(를) 못 보냈어요 — 인터넷 확인 후 ‘다시 올리기’`); $('retry').hidden = false; }
+  return false;
+}
+$('retry').onclick = () => { const J = job; if (!J) return; $('retry').hidden = true; if (J.up.photo === 'bad') upload(J, 'photo'); if (J.up.video === 'bad') upload(J, 'video'); startLeft(); };
+
+// 패드에 직접 저장 (QR이 안 될 때 대비)
+$('padSave').onclick = async () => {
+  const J = job; if (!J) return;
+  const files = [new File([J.photo], `hyerin-necut-${J.id.slice(0, 6)}.jpg`, { type: 'image/jpeg' })];
+  if (J.video) files.push(new File([J.video], `hyerin-necut-${J.id.slice(0, 6)}.${J.vmime.includes('mp4') ? 'mp4' : 'webm'}`, { type: J.vmime }));
+  saveFiles(files);
+};
+
+// 완성 화면 자동으로 처음으로
+function startLeft() {
+  clearInterval(leftTimer); let n = cfg.stay;
+  const tick = () => { $('left').textContent = `${n}초 뒤에 처음 화면으로 돌아가요`; if (n-- <= 0) { clearInterval(leftTimer); if (cur === 'done') homeScreen(); } };
+  tick(); leftTimer = setInterval(tick, 1000);
+}
+document.addEventListener('pointerdown', () => { if (cur === 'done') startLeft(); });
+
+/* =========================================================
+   받는 화면 (휴대폰)
+   ========================================================= */
+async function saveFiles(files) {
+  try { if (navigator.canShare && navigator.canShare({ files })) { await navigator.share({ files }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  files.forEach(f => { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); });
+}
+function fromB64(d, type) { const s = atob(d), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Blob([u], { type }); }
+async function guest(id, dep) {
+  show('guest'); document.body.style.overflow = 'auto';
+  const url = dep ? `https://script.google.com/macros/s/${dep}/exec` : DEFAULT_URL;
+  if (!url) { $('gPhotoWait').innerHTML = '주소가 올바르지 않아요.<br>QR을 다시 찍어 주세요.'; $('gVideoCard').hidden = true; return; }
+  const get = async kind => { const r = await fetch(`${url}?id=${id}&kind=${kind}&t=${Date.now()}`); return r.json(); };
+  const poll = async (kind, ms, until) => {
+    while (Date.now() < until) { try { const j = await get(kind); if (j.ok) return j; if (!j.wait) throw new Error(j.error); } catch (e) { console.warn(e); } await wait(ms); }
+    return null;
+  };
+  const p = await poll('photo', 2500, Date.now() + 5 * 60e3);
+  if (!p) { $('gPhotoWait').innerHTML = '사진을 아직 찾지 못했어요.<br>잠시 뒤 새로고침해 주세요.'; }
+  else {
+    const blob = fromB64(p.data, p.mime || 'image/jpeg'), f = new File([blob], `혜린네컷-${id.slice(0, 6)}.jpg`, { type: 'image/jpeg' });
+    $('gPhoto').src = URL.createObjectURL(blob); $('gPhoto').hidden = false; $('gPhotoWait').hidden = true;
+    $('gPhotoSave').hidden = false; $('gPhotoSave').onclick = () => saveFiles([f]);
+  }
+  const v = await poll('video', 3000, Date.now() + 4 * 60e3);
+  if (!v) { $('gVideoWait').innerHTML = p ? '이번 촬영은 영상이 없어요.' : '영상을 아직 찾지 못했어요.'; return; }
+  const ext = (v.mime || '').includes('mp4') ? 'mp4' : 'webm', vb = fromB64(v.data, v.mime || 'video/mp4'), vf = new File([vb], `혜린네컷-${id.slice(0, 6)}.${ext}`, { type: v.mime || 'video/mp4' });
+  $('gVideo').src = URL.createObjectURL(vb); $('gVideo').hidden = false; $('gVideoWait').hidden = true; $('gVideo').play().catch(() => {});
+  $('gVideoSave').hidden = false; $('gVideoSave').onclick = () => saveFiles([vf]);
+}
+
+/* =========================================================
+   운영자 설정
+   ========================================================= */
+function openSet() {
+  $('url').value = cfg.url; $('sec').value = cfg.sec; $('stay').value = cfg.stay;
+  $('mirror').checked = cfg.mirror; $('video').checked = cfg.video; $('sound').checked = cfg.sound; $('msg').textContent = '';
+  if (!VMIME) { $('video').disabled = true; $('video').parentElement.append(' (이 브라우저는 영상 녹화를 지원하지 않아요)'); }
+  $('set').showModal();
+}
+$('set').addEventListener('close', () => {
+  cfg.url = $('url').value.trim(); cfg.sec = +$('sec').value; cfg.stay = +$('stay').value;
+  cfg.mirror = $('mirror').checked; cfg.video = $('video').checked; cfg.sound = $('sound').checked; saveCfg();
+  if (cur === 'home') homeScreen();
+});
+$('test').onclick = async () => {
+  const u = $('url').value.trim(), m = $('msg');
+  if (!depId(u)) { m.style.color = '#E0474C'; m.textContent = '주소 형식이 달라요 (…/exec 로 끝나야 해요)'; return; }
+  m.style.color = 'var(--sub)'; m.textContent = '확인 중…';
+  try { const j = await (await fetch(u + '?ping=1&t=' + Date.now())).json(); if (!j.ok) throw 0; m.style.color = '#2E9E6B'; m.textContent = `✓ 연결됐어요 (폴더: ${j.folder || '혜린 네컷 2027'})`; }
+  catch { m.style.color = '#E0474C'; m.textContent = '연결이 안 돼요. 배포할 때 ‘액세스 권한: 모든 사용자’인지 확인해 주세요.'; }
+};
+
+/* =========================================================
+   시작
+   ========================================================= */
+const gm = location.hash.match(/^#g=([a-z2-9]{20})(?:~([\w-]{20,}))?$/);
+if (gm) guest(gm[1], gm[2] || depId(DEFAULT_URL));
+else { homeScreen(); drawFan(); }
+window.addEventListener('hashchange', () => location.reload());
+</script>
+</body>
+</html>
